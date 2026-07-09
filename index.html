@@ -96,7 +96,7 @@
 
   /* Nav */
   nav.mainnav{ background: var(--nav-bg); position: sticky; top: 0; z-index: 60; }
-  nav.mainnav .navwrap{ display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  nav.mainnav .navwrap{ display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 0 32px; position: relative; }
   nav.mainnav ul{ list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; flex-wrap: wrap; }
   nav.mainnav a{
     position: relative;
@@ -114,34 +114,46 @@
   .logo-link:hover{ text-decoration: none !important; }
   .logo-link i{ color: var(--gold); }
 
-  @media(max-width: 680px){
-    nav.mainnav .navwrap { padding: 0 16px; flex-wrap: wrap; justify-content: space-between; }
-    .logo-link { font-size: 1rem; padding: 12px 0; }
-    nav.mainnav ul {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      flex-grow: 1;
-      scrollbar-width: none;
-    }
-    nav.mainnav ul::-webkit-scrollbar { display: none; }
-    nav.mainnav a {
-      white-space: nowrap;
-      padding: 12px 10px;
-      font-size: 13.5px;
-    }
-    nav.mainnav a::after {
-      left: 10px; right: 10px; bottom: 6px;
-    }
-  }
-  .theme-toggle{
+  .theme-toggle, .menu-toggle{
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff;
     cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
   }
-  .theme-toggle:hover{ background: rgba(255,255,255,0.15); }
+  .theme-toggle:hover, .menu-toggle:hover{ background: rgba(255,255,255,0.15); }
+  .menu-toggle{ display: none; }
+
+  @media(max-width: 768px){
+    nav.mainnav .navwrap { padding: 10px 16px; }
+    .menu-toggle { display: flex; }
+    nav.mainnav ul {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--rule);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      padding: 12px 24px;
+      gap: 0;
+    }
+    nav.mainnav ul.open {
+      display: flex;
+      animation: navSlideDown 0.25s ease-out forwards;
+    }
+    nav.mainnav a {
+      width: 100%;
+      padding: 12px 0;
+      font-size: 14.5px;
+    }
+    nav.mainnav a::after {
+      display: none;
+    }
+  }
+
+  @keyframes navSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   /* Hero */
   .hero{
@@ -348,9 +360,14 @@
       <li><a href="#publications" class="navlink">Publications</a></li>
       <li><a href="#contact" class="navlink">Contact</a></li>
     </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <i class="fa-solid fa-moon"></i>
-    </button>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" title="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -598,6 +615,23 @@
     var isDark = root.getAttribute('data-theme') === 'dark';
     root.setAttribute('data-theme', isDark ? 'light' : 'dark');
     themeBtn.innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+  });
+
+  // Mobile Navigation Menu Toggle
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNavList = document.querySelector('nav.mainnav ul');
+  var navLinksList = document.querySelectorAll('nav.mainnav ul a');
+
+  menuToggle.addEventListener('click', function(){
+    var isOpen = mainNavList.classList.toggle('open');
+    menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  navLinksList.forEach(function(link){
+    link.addEventListener('click', function(){
+      mainNavList.classList.remove('open');
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
   });
 
   var revealEls = document.querySelectorAll('.reveal');
