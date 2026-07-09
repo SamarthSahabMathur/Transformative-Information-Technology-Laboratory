@@ -240,6 +240,16 @@
   .people-card .focus{ font-size: 13px; color: var(--muted); margin-bottom: 10px; }
   .people-card .link-row{ justify-content: center; gap: 12px; }
 
+  /* Mission & Vision */
+  .mission-vision-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  @media(max-width: 680px){ .mission-vision-grid{ grid-template-columns: 1fr; gap: 16px; } }
+  .mv-card{ background: var(--bg-alt); padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.2s ease; }
+  .mv-card:hover{ transform: translateY(-3px); }
+  .mv-card.mission{ border-left: 4px solid var(--gold); }
+  .mv-card.vision{ border-left: 4px solid var(--accent); }
+  .mv-card h3{ font-size: 1.15rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: var(--navy); }
+  .mv-card p{ margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
   /* Project cards */
   .project-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   @media(max-width: 700px){ .project-grid{ grid-template-columns: 1fr; } }
@@ -358,6 +368,17 @@
       <div><dt>Department</dt><dd>Information Technology</dd></div>
       <div><dt>Location</dt><dd>Room No. 4113, CC2 Building, IIIT Allahabad</dd></div>
     </dl>
+
+    <div class="mission-vision-grid">
+      <div class="mv-card mission">
+        <h3><i class="fa-solid fa-bullseye"></i> Mission</h3>
+        <p>To advance the frontiers of Information Technology by conducting pioneering research in Artificial Intelligence, Machine Learning, and Intelligent Systems, while fostering a collaborative environment that trains the next generation of academic and industrial leaders.</p>
+      </div>
+      <div class="mv-card vision">
+        <h3><i class="fa-solid fa-eye"></i> Vision</h3>
+        <p>To be recognized globally as a center of excellence in transformative intelligence research, creating innovative technological solutions that address complex challenges and positively impact society.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -439,12 +460,42 @@
     <h3 style="font-size:1.02rem;margin-bottom:16px;" class="reveal">Research Scholars &amp; Thesis Students</h3>
     
 <div class="people-grid reveal">
-<div class="people-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><h4>Jagriti Singh</h4><div class="degree">PhD Research Scholar</div></div>
-<div class="people-card"><div class="avatar"><img src="shivambabu.PNG" alt="Shivam Babu"></div><h4>Shivam Babu</h4><div class="degree">PhD Research Scholar</div></div>
-<div class="people-card"><div class="avatar"><img src="ishatripathi.png" alt="Isha Tripathi"></div><h4>Isha Tripathi</h4><div class="degree">PhD Research Scholar</div></div>
-<div class="people-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><h4>Sharmistha Chitransh</h4><div class="degree">PhD Research Scholar</div></div>
-<div class="people-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><h4>Kuldeep Singh</h4><div class="degree">PhD Research Scholar</div></div>
-<div class="people-card"><div class="avatar"><img src="samarthmathur.png" alt="Samarth Sahab Mathur"></div><h4>Samarth Sahab Mathur</h4><div class="degree">Dual Degree M.Tech–PhD Research Member</div></div>
+  <div class="people-card">
+    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+    <h4>Jagriti Singh</h4>
+    <div class="degree">PhD Research Scholar</div>
+    <div class="link-row"><a href="mailto:rsi2023501@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
+  </div>
+  <div class="people-card">
+    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+    <h4>Sharmistha Chitransh</h4>
+    <div class="degree">PhD Research Scholar</div>
+    <div class="link-row"><a href="mailto:pml2022001@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
+  </div>
+  <div class="people-card">
+    <div class="avatar"><img src="shivambabu.PNG" alt="Shivam Babu"></div>
+    <h4>Shivam Babu</h4>
+    <div class="degree">PhD Research Scholar</div>
+    <div class="link-row"><a href="mailto:pml2024001@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
+  </div>
+  <div class="people-card">
+    <div class="avatar"><img src="ishatripathi.png" alt="Isha Tripathi"></div>
+    <h4>Isha Tripathi</h4>
+    <div class="degree">PhD Research Scholar</div>
+    <div class="link-row"><a href="mailto:rsi2025507@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
+  </div>
+  <div class="people-card">
+    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+    <h4>Kuldeep Singh</h4>
+    <div class="degree">PhD Research Scholar</div>
+    <div class="link-row"><a href="mailto:rsi2026006@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
+  </div>
+  <div class="people-card">
+    <div class="avatar"><img src="samarthmathur.png" alt="Samarth Sahab Mathur"></div>
+    <h4>Samarth Sahab Mathur</h4>
+    <div class="degree">Dual Degree M.Tech–PhD Research Member</div>
+    <div class="link-row"><a href="mailto:pmd2025002@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
+  </div>
 </div>
 
   </div>
