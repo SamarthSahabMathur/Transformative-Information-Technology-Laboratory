@@ -15,6 +15,10 @@
     --navy: #10233F;
     --navy-2: #1B3A63;
     --navy-deep: #081527;
+    --nav-bg: #10233F;
+    --btn-bg: #10233F;
+    --btn-text: #FFFFFF;
+    --btn-hover-bg: #1B3A63;
     --ink: #171A1E;
     --muted: #5B6270;
     --bg: #FFFFFF;
@@ -32,6 +36,11 @@
   html[data-theme="dark"]{
     --navy: #E7EAF0;
     --navy-2: #C7D0DE;
+    --navy-deep: #060B13;
+    --nav-bg: #0A121D;
+    --btn-bg: #D9AE55;
+    --btn-text: #0B1420;
+    --btn-hover-bg: #C89B3C;
     --ink: #E7EAF0;
     --muted: #8D96A6;
     --bg: #0B1420;
@@ -75,15 +84,10 @@
     color: var(--gold); font-weight: 600; margin-bottom: 8px; display: block;
   }
 
-  /* Top bar */
-  .topbar{ background: var(--navy-deep); color: #C7CEDB; font-size: 12.5px; padding: 7px 0; }
-  html[data-theme="dark"] .topbar{ background: #060B13; }
-  .topbar .wrap{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-  .topbar a{ color: #C7CEDB; }
-  .topbar .left-links{ display: flex; gap: 16px; }
+
 
   /* Nav */
-  nav.mainnav{ background: var(--navy); position: sticky; top: 0; z-index: 60; box-shadow: var(--shadow); }
+  nav.mainnav{ background: var(--nav-bg); position: sticky; top: 0; z-index: 60; box-shadow: var(--shadow); }
   nav.mainnav .navwrap{ display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
   nav.mainnav ul{ list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; flex-wrap: wrap; }
   nav.mainnav a{
@@ -232,14 +236,6 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <div class="left-links">
-      <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Return to Lab Website</a>
-    </div>
-    <a href="mailto:sverma@iiita.ac.in">sverma@iiita.ac.in</a>
-  </div>
-</div>
 
 <nav class="mainnav">
   <div class="navwrap">
@@ -292,13 +288,13 @@
       <div>
         <h2 class="section-title">Biography</h2>
         <p class="bio-text">
-          Prof. Shekhar Verma is a Professor in the Department of Information Technology at the Indian Institute of Information Technology (IIIT) Allahabad. He has been actively involved in research, teaching, and academic leadership for over two decades.
+          Shekhar Verma is a Professor in the Department of Information Technology at the Indian Institute of Information Technology, Allahabad. He has been actively involved in teaching, research, and administration at the institute.
         </p>
         <p class="bio-text">
-          His academic journey began at the prestigious <strong>Indian Institute of Technology (BHU), Varanasi</strong>, where he earned all of his degrees. Under his guidance, over 20 Ph.D. scholars have completed their doctoral theses, and he has overseen multiple sponsored R&D initiatives funded by Indian government agencies.
+          He received his Ph.D., M.Tech., and B.Tech. degrees from the <strong>Indian Institute of Technology (BHU), Varanasi</strong>. Over his career, he has guided more than 20 Ph.D. scholars in their research and has led several research projects funded by various government agencies.
         </p>
         <p class="bio-text">
-          As the Principal Investigator of the Transformative Information Technology (TIT) Laboratory, he drives academic initiatives and oversees research domains in Intelligent Networks, Cryptography, and Advanced Deep Learning models.
+          He co-leads the Transformative Information Technology (TIT) Laboratory, where his research focuses on Machine Learning, Deep Learning Theory, Cryptography, and Generative AI.
         </p>
       </div>
       <div>
@@ -332,25 +328,25 @@
       <div class="card">
         <h3><i class="fa-solid fa-shield-halved" style="color:var(--gold);margin-right:8px;"></i> Cryptography &amp; Network Security</h3>
         <p style="margin:0;font-size:14.5px;color:var(--muted);">
-          Design and analysis of secure network architectures, privacy-preserving authentication schemes, and cryptography protocols. His work focuses on integrating security mechanisms with modern applications such as vehicular ad-hoc networks (VANETs), cloud computing systems, and blockchain technologies to enforce safety, conditional anonymity, and non-repudiation.
+          Research in secure communication protocols, privacy-preserving authentication, and distributed trust systems. This includes applications in vehicular networks (VANETs), cloud environments, and blockchain systems.
         </p>
       </div>
       <div class="card">
         <h3><i class="fa-solid fa-wifi" style="color:var(--gold);margin-right:8px;"></i> Wireless &amp; Sensor Networks</h3>
         <p style="margin:0;font-size:14.5px;color:var(--muted);">
-          Developing resource-efficient algorithms for wireless sensor networks (WSNs). This includes energy-efficient routing, network coverage optimizations, localization methods, and cluster-based layouts to maximize lifespan and communication reliability in constrained physical topologies.
+          Focusing on energy-efficient routing, network coverage optimization, localization algorithms, and cluster management for resource-constrained wireless sensor deployments.
         </p>
       </div>
       <div class="card">
         <h3><i class="fa-solid fa-brain" style="color:var(--gold);margin-right:8px;"></i> Machine Learning &amp; AI</h3>
         <p style="margin:0;font-size:14.5px;color:var(--muted);">
-          Investigating deep learning theory, generative models, and classification paradigms. Focus areas include manifold regularization, dimensionality reduction, dropouts in semi-supervised neural systems, and developing privacy-preserving machine learning frameworks that train models securely.
+          Investigating theoretical aspects of neural network training, manifold regularization, and semi-supervised learning, alongside the development of privacy-preserving machine learning models.
         </p>
       </div>
       <div class="card">
         <h3><i class="fa-solid fa-film" style="color:var(--gold);margin-right:8px;"></i> Multimedia Systems</h3>
         <p style="margin:0;font-size:14.5px;color:var(--muted);">
-          Processing and transmitting rich media streams over heterogeneous networks. Research revolves around multimedia traffic engineering, storage, adaptive bitrate streaming, and quality-of-service (QoS) delivery architectures for distributed networks.
+          Studies in multimedia traffic engineering, adaptive bitrate streaming, and quality-of-service (QoS) assurance for data delivery over heterogeneous networks.
         </p>
       </div>
     </div>
@@ -394,21 +390,21 @@
             <i class="fa-solid fa-graduation-cap"></i>
             <div>
               <h4>20+ Ph.D. Scholars Guided</h4>
-              <p>Supervised doctoral researchers working on cutting-edge IT and networks topics.</p>
+              <p>Guided doctoral students in areas of computer networks, security, and machine learning.</p>
             </div>
           </li>
           <li>
             <i class="fa-solid fa-file-invoice-dollar"></i>
             <div>
               <h4>Sponsored Projects</h4>
-              <p>Managed various research projects funded by national agencies and defense bodies.</p>
+              <p>Led sponsored R&D projects funded by various government departments and research bodies.</p>
             </div>
           </li>
           <li>
             <i class="fa-solid fa-user-group"></i>
             <div>
               <h4>TIT Lab Leadership</h4>
-              <p>Guiding a group of PhD scholars, M.Tech, and dual degree students at IIIT Allahabad.</p>
+              <p>Directing the academic and research progress of research scholars and postgraduate students at the TIT Lab.</p>
             </div>
           </li>
         </ul>

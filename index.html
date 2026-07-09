@@ -20,6 +20,10 @@
     --navy: #10233F;
     --navy-2: #1B3A63;
     --navy-deep: #081527;
+    --nav-bg: #10233F;
+    --btn-bg: #10233F;
+    --btn-text: #FFFFFF;
+    --btn-hover-bg: #1B3A63;
     --ink: #171A1E;
     --muted: #5B6270;
     --bg: #FFFFFF;
@@ -37,6 +41,11 @@
   html[data-theme="dark"]{
     --navy: #E7EAF0;
     --navy-2: #C7D0DE;
+    --navy-deep: #060B13;
+    --nav-bg: #0A121D;
+    --btn-bg: #D9AE55;
+    --btn-text: #0B1420;
+    --btn-hover-bg: #C89B3C;
     --ink: #E7EAF0;
     --muted: #8D96A6;
     --bg: #0B1420;
@@ -83,15 +92,10 @@
     color: var(--gold); font-weight: 600; margin-bottom: 8px; display: block;
   }
 
-  /* Top bar */
-  .topbar{ background: var(--navy-deep); color: #C7CEDB; font-size: 12.5px; padding: 7px 0; }
-  html[data-theme="dark"] .topbar{ background: #060B13; }
-  .topbar .wrap{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-  .topbar a{ color: #C7CEDB; text-decoration: none; }
-  .topbar a:hover{ text-decoration: underline; }
+
 
   /* Nav */
-  nav.mainnav{ background: var(--navy); position: sticky; top: 0; z-index: 60; }
+  nav.mainnav{ background: var(--nav-bg); position: sticky; top: 0; z-index: 60; }
   nav.mainnav .navwrap{ display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
   nav.mainnav ul{ list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; flex-wrap: wrap; }
   nav.mainnav a{
@@ -106,8 +110,13 @@
   }
   nav.mainnav a:hover::after{ transform: scaleX(1); }
   nav.mainnav a.active::after{ transform: scaleX(1); }
+  .logo-link{ font-family: 'Source Serif 4', serif; font-size: 1.15rem; font-weight: 600; color: #FFF !important; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-link:hover{ text-decoration: none !important; }
+  .logo-link i{ color: var(--gold); }
+
   @media(max-width: 680px){
-    nav.mainnav .navwrap { padding: 0 16px; }
+    nav.mainnav .navwrap { padding: 0 16px; flex-wrap: wrap; justify-content: space-between; }
+    .logo-link { font-size: 1rem; padding: 12px 0; }
     nav.mainnav ul {
       display: flex;
       flex-wrap: nowrap;
@@ -291,10 +300,10 @@
   .contact-list li{ display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; color: var(--ink); }
   .contact-list i{ width: 18px; text-align: center; color: var(--gold); margin-top: 3px; }
   .btn{
-    display: inline-block; margin-top: 14px; padding: 10px 20px; background: var(--navy); color: #fff;
+    display: inline-block; margin-top: 14px; padding: 10px 20px; background: var(--btn-bg); color: var(--btn-text);
     text-decoration: none; font-size: 14px; font-weight: 500; border-radius: 4px; transition: background 0.15s ease;
   }
-  .btn:hover{ background: var(--navy-2); }
+  .btn:hover{ background: var(--btn-hover-bg); }
 
   /* Footer */
   footer{ background: var(--navy-deep); color: #B9C1CE; padding: 44px 0 20px; }
@@ -307,36 +316,31 @@
   .footer-grid ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
   .footer-grid a{ color: #B9C1CE; text-decoration: none; font-size: 13.5px; }
   .footer-grid a:hover{ color: #fff; }
-  .footer-social{ display: flex; gap: 10px; margin-top: 14px; }
-  .footer-social a{ width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; }
-  .footer-social a:hover{ background: rgba(255,255,255,0.1); }
+  .footer-scholar-links{ display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .footer-scholar-links a{ display: inline-flex; align-items: center; gap: 8px; color: #B9C1CE; text-decoration: none; font-size: 13.5px; }
+  .footer-scholar-links a:hover{ color: #fff; }
+  .footer-scholar-links i{ color: var(--gold); }
   .footer-bottom{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 18px; font-size: 12.5px; }
 
   /* Back to top */
   #backToTop{
     position: fixed; right: 22px; bottom: 22px; z-index: 70;
     width: 42px; height: 42px; border-radius: 50%; border: none;
-    background: var(--navy); color: #fff; font-size: 15px; cursor: pointer;
+    background: var(--btn-bg); color: var(--btn-text); font-size: 15px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     box-shadow: var(--shadow-lg);
     opacity: 0; transform: translateY(10px); pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
   }
   #backToTop.show{ opacity: 1; transform: translateY(0); pointer-events: auto; }
-  #backToTop:hover{ background: var(--navy-2); }
+  #backToTop:hover{ background: var(--btn-hover-bg); }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span>Indian Institute of Information Technology, Allahabad</span>
-    <a href="mailto:sverma@iiita.ac.in">sverma@iiita.ac.in</a>
-  </div>
-</div>
-
 <nav class="mainnav">
   <div class="navwrap">
+    <a href="#top" class="logo-link"><i class="fa-solid fa-microscope"></i> TIT Lab</a>
     <ul>
       <li><a href="#about" class="navlink">About</a></li>
       <li><a href="#research" class="navlink">Research Areas</a></li>
@@ -362,7 +366,7 @@
 
 <section id="about">
   <div class="wrap reveal">
-    <p class="intro-lede">The Transformative Information Technology (TIT) Laboratory is a research laboratory in the Department of Information Technology at IIIT Allahabad under the supervision of <strong>Prof. Shekhar Verma</strong> and <strong>Prof. Pavan Chakraborty</strong>. The laboratory promotes high-quality research, interdisciplinary collaboration, and graduate education in Information Technology. Details of ongoing research activities are shared through publications and official announcements when appropriate.</p>
+    <p class="intro-lede">The Transformative Information Technology (TIT) Laboratory at IIIT Allahabad conducts research in machine learning, deep learning theory, cryptography, and generative AI. Led by Prof. Shekhar Verma and Prof. Pavan Chakraborty, the lab focuses on developing computational models and theoretical frameworks to solve complex problems in intelligent systems and security, while mentoring doctoral and postgraduate scholars.</p>
     <dl class="intro-facts">
       <div><dt>Principal Investigators</dt><dd>Prof. Shekhar Verma &amp; Prof. Pavan Chakraborty</dd></div>
       <div><dt>Department</dt><dd>Information Technology</dd></div>
@@ -372,11 +376,11 @@
     <div class="mission-vision-grid">
       <div class="mv-card mission">
         <h3><i class="fa-solid fa-bullseye"></i> Mission</h3>
-        <p>To advance the frontiers of Information Technology by conducting pioneering research in Artificial Intelligence, Machine Learning, and Intelligent Systems, while fostering a collaborative environment that trains the next generation of academic and industrial leaders.</p>
+        <p>To conduct high-impact research in intelligent systems and security, providing our scholars with the academic foundation and resources needed to address real-world computational challenges.</p>
       </div>
       <div class="mv-card vision">
         <h3><i class="fa-solid fa-eye"></i> Vision</h3>
-        <p>To be recognized globally as a center of excellence in transformative intelligence research, creating innovative technological solutions that address complex challenges and positively impact society.</p>
+        <p>To establish a leading academic research space in artificial intelligence and secure communications, contributing meaningful advancements to the broader scientific community.</p>
       </div>
     </div>
   </div>
@@ -399,22 +403,22 @@
       <div class="research-card">
         <div class="research-icon"><i class="fa-solid fa-diagram-project"></i></div>
         <h3>Machine Learning</h3>
-        <p>Model design, training strategies, and evaluation methods across supervised and unsupervised learning problems.</p>
+        <p>Developing robust algorithmic designs, optimization techniques, and evaluation frameworks for supervised and unsupervised learning models.</p>
       </div>
       <div class="research-card">
         <div class="research-icon"><i class="fa-solid fa-layer-group"></i></div>
         <h3>Deep Learning Theory</h3>
-        <p>The mathematical and architectural foundations that govern the stability and effectiveness of deep neural network training.</p>
+        <p>Investigating the mathematical foundations, stability characteristics, and optimization landscapes of deep neural network architectures.</p>
       </div>
       <div class="research-card">
         <div class="research-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
         <h3>Generative Artificial Intelligence</h3>
-        <p>Image generation, applied generative AI, and large language model tooling for research and real-world applications.</p>
+        <p>Exploring diffusion models, representation learning, and modern language model implementations for practical and scientific tasks.</p>
       </div>
       <div class="research-card">
         <div class="research-icon"><i class="fa-solid fa-key"></i></div>
         <h3>Cryptography</h3>
-        <p>Secure communication protocols, cryptographic algorithms, and data privacy solutions for modern digital infrastructure.</p>
+        <p>Designing secure communication protocols, privacy-preserving machine learning frameworks, and data protection schemes.</p>
       </div>
     </div>
   </div>
@@ -493,7 +497,7 @@
   <div class="people-card">
     <div class="avatar"><img src="samarthmathur.png" alt="Samarth Sahab Mathur"></div>
     <h4>Samarth Sahab Mathur</h4>
-    <div class="degree">Dual Degree M.Tech–PhD Research Member</div>
+    <div class="degree">PhD Research Scholar</div>
     <div class="link-row"><a href="mailto:pmd2025002@iiita.ac.in"><i class="fa-solid fa-envelope"></i> Email</a></div>
   </div>
 </div>
@@ -540,7 +544,7 @@
     </div>
     <div>
       <h3>Correspondence</h3>
-      <p>For collaboration inquiries, questions about ongoing research, or opportunities to join the laboratory, please write to us.</p>
+      <p>We welcome inquiries regarding research collaborations, doctoral positions, and academic projects. Please reach out to us via email.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
         <a class="btn" href="mailto:sverma@iiita.ac.in" style="margin:0;">sverma@iiita.ac.in</a>
         <a class="btn" href="mailto:pavan@iiita.ac.in" style="margin:0;">pavan@iiita.ac.in</a>
@@ -555,9 +559,9 @@
       <div>
         <div class="footer-brand">Transformative IT Lab</div>
         <p>Department of Information Technology, IIIT Allahabad — led by Prof. Shekhar Verma and Prof. Pavan Chakraborty.</p>
-        <div class="footer-social">
-          <a href="https://scholar.google.com/citations?user=G6jHEWUAAAAJ" target="_blank" rel="noopener" title="Prof. Shekhar Verma Google Scholar"><i class="fa-brands fa-google-scholar"></i> Prof. SV</a>
-          <a href="https://scholar.google.com/citations?user=cPorLCwAAAAJ" target="_blank" rel="noopener" title="Prof. Pavan Chakraborty Google Scholar" style="margin-left:10px;"><i class="fa-brands fa-google-scholar"></i> Prof. PC</a>
+        <div class="footer-scholar-links">
+          <a href="https://scholar.google.com/citations?user=G6jHEWUAAAAJ" target="_blank" rel="noopener" title="Prof. Shekhar Verma Google Scholar"><i class="fa-solid fa-graduation-cap"></i> Prof. Shekhar Verma (Scholar)</a>
+          <a href="https://scholar.google.com/citations?user=cPorLCwAAAAJ" target="_blank" rel="noopener" title="Prof. Pavan Chakraborty Google Scholar"><i class="fa-solid fa-graduation-cap"></i> Prof. Pavan Chakraborty (Scholar)</a>
         </div>
       </div>
       <div>
