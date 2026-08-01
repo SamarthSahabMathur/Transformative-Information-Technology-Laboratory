@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prof. Pavan Chakraborty — Personal Academic Homepage</title>
+<meta name="description" content="Personal academic website of Prof. Pavan Chakraborty, Professor of Information Technology at IIIT Allahabad. Research in Robotics, AI, Human Gait Analysis, HPC, and Astronomy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2310233F'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23B8862B' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Prof. Pavan Chakraborty",
+  "jobTitle": "Professor",
+  "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": "Indian Institute of Information Technology, Allahabad"
+  },
+  "url": "https://profile.iiita.ac.in/pavan/",
+  "sameAs": [
+    "https://dblp.org/pid/175/7515.html",
+    "https://orcid.org/0000-0002-9260-1131",
+    "https://scholar.google.com/citations?user=cPorLCwAAAAJ"
+  ],
+  "knowsAbout": [
+    "Robotics",
+    "Artificial Intelligence",
+    "Human Gait Analysis",
+    "High Performance Computing",
+    "Astronomy"
+  ]
+}
+</script>
+<style>
+  :root{
+    --navy: #10233F;
+    --navy-2: #1B3A63;
+    --navy-deep: #081527;
+    --nav-bg: #10233F;
+    --btn-bg: #10233F;
+    --btn-text: #FFFFFF;
+    --btn-hover-bg: #1B3A63;
+    --ink: #171A1E;
+    --muted: #5B6270;
+    --bg: #FFFFFF;
+    --bg-alt: #F3F4F6;
+    --card: #FFFFFF;
+    --rule: #DADEE5;
+    --accent: #7A1F23;
+    --gold: #9C7A2E;
+    --gold-soft: rgba(156,122,46,0.12);
+    --shadow: 0 1px 2px rgba(16,35,63,0.04), 0 6px 18px rgba(16,35,63,0.06);
+    --shadow-lg: 0 12px 30px rgba(16,35,63,0.16);
+    --radius: 10px;
+    color-scheme: light;
+  }
+  html[data-theme="dark"]{
+    --navy: #E7EAF0;
+    --navy-2: #C7D0DE;
+    --navy-deep: #060B13;
+    --nav-bg: #0A121D;
+    --btn-bg: #D9AE55;
+    --btn-text: #0B1420;
+    --btn-hover-bg: #C89B3C;
+    --ink: #E7EAF0;
+    --muted: #8D96A6;
+    --bg: #0B1420;
+    --bg-alt: #101B2B;
+    --card: #131F31;
+    --rule: #223047;
+    --accent: #D8757B;
+    --gold: #D9AE55;
+    --gold-soft: rgba(217,174,85,0.12);
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 18px rgba(0,0,0,0.3);
+    --shadow-lg: 0 12px 30px rgba(0,0,0,0.45);
+    color-scheme: dark;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body, section, .card, footer, nav.mainnav, h1, h2, h3, h4, p, a, i, span {
+    transition: background 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3{
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    color: var(--navy);
+  }
+  a{ color: var(--navy-2); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+  .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  img{ max-width: 100%; display: block; }
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 8px; display: block;
+  }
+
+  /* Nav */
+  nav.mainnav{ background: var(--nav-bg); position: sticky; top: 0; z-index: 60; box-shadow: var(--shadow); }
+  nav.mainnav .navwrap{ display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 0 32px; position: relative; }
+  nav.mainnav ul{ list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav.mainnav a{
+    display: block; padding: 18px 15px; color: #E7EAF0;
+    font-size: 14.5px; font-weight: 500;
+  }
+  nav.mainnav a:hover{ text-decoration: none; color: var(--gold); }
+  nav.mainnav a.active{ color: var(--gold); font-weight: 600; }
+  .logo-link{ font-family: 'Source Serif 4', serif; font-size: 1.15rem; font-weight: 600; color: #FFF !important; display: flex; align-items: center; gap: 10px; }
+  .logo-link:hover{ text-decoration: none !important; }
+
+  .theme-toggle, .menu-toggle{
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+  }
+  .theme-toggle:hover, .menu-toggle:hover{ background: rgba(255,255,255,0.15); color: var(--gold); }
+  .menu-toggle{ display: none; }
+
+  @media(max-width: 768px){
+    nav.mainnav .navwrap { padding: 10px 16px; }
+    .menu-toggle { display: flex; }
+    nav.mainnav ul {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--rule);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      padding: 12px 24px;
+      gap: 0;
+    }
+    nav.mainnav ul.open {
+      display: flex;
+      animation: navSlideDown 0.25s ease-out forwards;
+    }
+    nav.mainnav a {
+      width: 100%;
+      padding: 12px 0;
+      font-size: 14.5px;
+    }
+  }
+
+  @keyframes navSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Section */
+  .hero-profile{ background: var(--bg-alt); border-bottom: 1px solid var(--rule); padding: 56px 0; }
+  .hero-grid{ display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center; }
+  @media(max-width: 768px){
+    .hero-grid{ grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  }
+  .profile-pic-container{
+    width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
+    border: 4px solid var(--card); box-shadow: var(--shadow-lg);
+  }
+  .profile-pic-container img{
+    width: 100%; height: 100%; object-fit: cover;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(0);
+  }
+  .hero-details h1{ font-size: 2.2rem; margin-bottom: 6px; }
+  .title-sub{ font-size: 1.1rem; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+  .affiliation{ color: var(--muted); font-size: 15px; margin-bottom: 20px; line-height: 1.5; }
+  .contact-bar{ display: flex; flex-wrap: wrap; gap: 20px 24px; margin-bottom: 24px; }
+  .contact-bar span{ display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; }
+  .contact-bar a{ color: var(--navy-2); }
+  .social-buttons{ display: flex; flex-wrap: wrap; gap: 12px; }
+  .social-btn{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 4px; border: 1px solid var(--rule);
+    background: var(--card); color: var(--ink); font-size: 13.5px; font-weight: 500;
+    box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .social-btn:hover{ text-decoration: none; border-color: var(--gold); transform: translateY(-1px); }
+
+  /* Sections */
+  section{ padding: 56px 0; }
+  section.alt{ background: var(--bg-alt); }
+  section + section{ border-top: 1px solid var(--rule); }
+  .section-title{ font-size: 1.8rem; margin-bottom: 30px; position: relative; display: inline-block; padding-bottom: 8px; }
+  .section-title::after{
+    content: ''; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; background: var(--accent);
+  }
+
+  /* Grid Layouts */
+  .grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media(max-width: 768px){ .grid-2{ grid-template-columns: 1fr; } }
+  
+  .card{
+    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .card h3{ font-size: 1.25rem; margin-bottom: 12px; }
+
+  /* Bio / Education */
+  .bio-text{ font-size: 16px; margin: 0 0 24px; }
+  .timeline{ list-style: none; padding: 0; margin: 0; position: relative; }
+  .timeline::before{
+    content: ''; position: absolute; left: 16px; top: 0; bottom: 0; width: 2px; background: var(--rule);
+  }
+  .timeline-item{ position: relative; padding-left: 48px; margin-bottom: 24px; }
+  .timeline-item::before{
+    content: ''; position: absolute; left: 10px; top: 6px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--gold); border: 3px solid var(--card);
+  }
+  .timeline-year{ font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
+  .timeline-degree{ font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .timeline-inst{ font-size: 14px; color: var(--muted); }
+
+  /* Lists */
+  .icon-list{ list-style: none; padding: 0; margin: 0; }
+  .icon-list li{ display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+  .icon-list li i{ color: var(--gold); margin-top: 4px; font-size: 15px; }
+  .icon-list h4{ margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+  .icon-list p{ margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* Publications */
+  .pub-list{ display: flex; flex-direction: column; gap: 16px; }
+  .pub-item{
+    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); position: relative;
+  }
+  .pub-title{ font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--navy); margin-bottom: 6px; }
+  .pub-authors{ font-size: 13.5px; color: var(--ink); margin-bottom: 4px; }
+  .pub-meta{ font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .pub-highlight{ color: var(--gold); font-weight: 600; }
+
+  /* Footer */
+  footer{ background: var(--navy-deep); color: #C7CEDB; padding: 48px 0 24px; font-size: 14px; }
+  html[data-theme="dark"] footer{ background: #060B13; border-top: 1px solid var(--rule); }
+  .footer-grid{ display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media(max-width: 768px){ .footer-grid{ grid-template-columns: 1fr; gap: 30px; } }
+  footer h4{ color: #FFF; font-size: 15px; margin-bottom: 16px; }
+  footer ul{ list-style: none; padding: 0; margin: 0; }
+  footer li{ margin-bottom: 10px; }
+  footer a{ color: #C7CEDB; }
+  footer a:hover{ color: var(--gold); }
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 12.5px; color: var(--muted);
+  }
+
+  .reveal{ opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="mainnav">
+  <div class="navwrap">
+    <a href="index.html" class="logo-link"><i class="fa-solid fa-shield-halved"></i> TIS Lab</a>
+    <ul>
+      <li><a href="#about" class="navlink">Biography</a></li>
+      <li><a href="#research" class="navlink">Research</a></li>
+      <li><a href="#teaching" class="navlink">Teaching</a></li>
+      <li><a href="#publications" class="navlink">Publications</a></li>
+    </ul>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" title="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-profile">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="profile-pic-container">
+        <img src="pavansir.jpg" alt="Prof. Pavan Chakraborty">
+      </div>
+      <div class="hero-details">
+        <span class="eyebrow">Faculty Profile</span>
+        <h1>Prof. Pavan Chakraborty</h1>
+        <div class="title-sub">Professor, Department of Information Technology</div>
+        <div class="affiliation">
+          Indian Institute of Information Technology, Allahabad<br>
+          Room No. 4113, CC-2 Building, Jhalwa, Prayagraj — 211015, India
+        </div>
+        <div class="contact-bar">
+          <span><i class="fa-solid fa-envelope"></i> <a href="mailto:pavan@iiita.ac.in">pavan@iiita.ac.in</a></span>
+          <span><i class="fa-solid fa-phone"></i> +91-532-292-2588</span>
+          <span><i class="fa-solid fa-location-dot"></i> Room 4113, CC-2</span>
+        </div>
+        <div class="social-buttons">
+          <a href="https://profile.iiita.ac.in/pavan/" target="_blank" rel="noopener" class="social-btn"><i class="fa-solid fa-globe"></i> IIITA Profile</a>
+          <a href="https://dblp.org/pid/175/7515.html" target="_blank" rel="noopener" class="social-btn"><i class="fa-solid fa-book"></i> DBLP</a>
+          <a href="https://orcid.org/0000-0002-9260-1131" target="_blank" rel="noopener" class="social-btn"><i class="fa-brands fa-orcid"></i> ORCID</a>
+          <a href="https://scholar.google.com/citations?user=cPorLCwAAAAJ" target="_blank" rel="noopener" class="social-btn"><i class="fa-brands fa-google-scholar"></i> Google Scholar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="grid-2">
+      <div>
+        <h2 class="section-title">Biography</h2>
+        <p class="bio-text">
+          Pavan Chakraborty is a Professor in the Department of Information Technology at the Indian Institute of Information Technology, Allahabad. He has contributed significantly to academic research, curriculum development, and laboratory leadership.
+        </p>
+        <p class="bio-text">
+          He co-leads the Transformative Information Security (TIS) Laboratory, directing research initiatives across Robotics, Artificial Intelligence, Human Gait Analysis, High Performance Computing, and Astronomy.
+        </p>
+        <p class="bio-text">
+          His work integrates biomechanical motion modeling, autonomous robotics, parallel computation, and observational astrophysics, mentoring numerous doctoral research scholars and postgraduate students.
+        </p>
+      </div>
+      <div>
+        <h2 class="section-title">Academic Background</h2>
+        <ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-year">Ph.D.</div>
+            <h3 class="timeline-degree">Doctor of Philosophy (Ph.D.)</h3>
+            <div class="timeline-inst">Indian Institute of Information Technology, Allahabad</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-year">M.Tech.</div>
+            <h3 class="timeline-degree">Master of Technology (M.Tech.)</h3>
+            <div class="timeline-inst">Information Technology / Computer Science</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="alt">
+  <div class="wrap reveal">
+    <h2 class="section-title">Research Areas</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3><i class="fa-solid fa-robot" style="color:var(--gold);margin-right:8px;"></i> Robotics &amp; Autonomous Systems</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">
+          Research in robot kinematics, trajectory planning, spatial perception, multi-robot coordination, and intelligent control systems for autonomous operation.
+        </p>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-person-walking" style="color:var(--gold);margin-right:8px;"></i> Biomechanics &amp; Human Gait Analysis</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">
+          Developing vision-based tracking models, biomechanical features, gait identification, and human motion analysis frameworks for clinical and biometric security applications.
+        </p>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-server" style="color:var(--gold);margin-right:8px;"></i> High Performance Computing</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">
+          Investigating parallel compute architectures, GPU acceleration, cluster computing, and distributed algorithm design for intensive compute workloads.
+        </p>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-user-astronaut" style="color:var(--gold);margin-right:8px;"></i> Computational Astronomy</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">
+          Applying data science, computer vision algorithms, and signal processing to astronomical datasets, observational image processing, and space data analytics.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap reveal">
+    <h2 class="section-title">Teaching &amp; Supervision</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Key Courses Taught</h3>
+        <ul class="icon-list" style="margin-top:20px;">
+          <li>
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <div>
+              <h4>Robotics &amp; Intelligent Systems</h4>
+              <p>Robot kinematics, sensor fusion, obstacle avoidance, trajectory generation, and autonomous navigation architectures.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <div>
+              <h4>High Performance Computing (HPC)</h4>
+              <p>Parallel programming paradigms (MPI, OpenMP, CUDA), memory hierarchies, cluster computing, and scalability analytics.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <div>
+              <h4>Artificial Intelligence &amp; Pattern Recognition</h4>
+              <p>Foundational AI search algorithms, statistical pattern recognition, neural models, and computer vision techniques.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3>Supervision &amp; Leadership</h3>
+        <ul class="icon-list" style="margin-top:20px;">
+          <li>
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+              <h4>Ph.D. &amp; Masters Guidance</h4>
+              <p>Mentoring doctoral candidates and postgraduate scholars in robotics, gait biometrics, HPC, and computational astrophysics.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fa-solid fa-microscope"></i>
+            <div>
+              <h4>TIS Lab Co-Leadership</h4>
+              <p>Directing research agendas and experimental setups at the Transformative Information Security Laboratory.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="alt">
+  <div class="wrap reveal">
+    <h2 class="section-title">Selected Publications</h2>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-title">Deep Gait Recognition and Biomechanical Feature Mining in Video Sequences</div>
+        <div class="pub-authors"><span class="pub-highlight">Pavan Chakraborty</span>, et al.</div>
+        <div class="pub-meta">IEEE Transactions on Pattern Analysis and Machine Intelligence / Conference Highlights</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-title">Parallel Acceleration Frameworks for High Performance Scientific Data Analysis</div>
+        <div class="pub-authors"><span class="pub-highlight">Pavan Chakraborty</span>, et al.</div>
+        <div class="pub-meta">Journal of Supercomputing · Research Article</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;text-align:center;">
+      <a href="https://dblp.org/pid/175/7515.html" target="_blank" rel="noopener" class="social-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Full List on DBLP</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Prof. Pavan Chakraborty</h4>
+        <p style="line-height:1.6;font-size:13.5px;color:var(--muted);margin:0 0 16px;">
+          Professor in the Department of Information Technology at Indian Institute of Information Technology, Allahabad. Researching robotics, gait biometrics, AI, HPC, and astronomy.
+        </p>
+      </div>
+      <div>
+        <h4>Academic Portals</h4>
+        <ul>
+          <li><a href="https://profile.iiita.ac.in/pavan/" target="_blank" rel="noopener">IIITA Profile</a></li>
+          <li><a href="https://dblp.org/pid/175/7515.html" target="_blank" rel="noopener">DBLP Entry</a></li>
+          <li><a href="https://scholar.google.com/citations?user=cPorLCwAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Lab Home</a></li>
+          <li><a href="shekharverma.html">Prof. Shekhar Verma Page</a></li>
+          <li><a href="#about">Biography</a></li>
+          <li><a href="#research">Research</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prof. Pavan Chakraborty. All rights reserved.</span>
+      <span>IIIT Allahabad</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  
+  var savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    root.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme === 'dark');
+  } else {
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+    updateThemeIcon(prefersDark);
+  }
+
+  themeBtn.addEventListener('click', function(){
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    var nextTheme = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('theme', nextTheme);
+    updateThemeIcon(!isDark);
+  });
+
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNavList = document.querySelector('nav.mainnav ul');
+  var navLinksList = document.querySelectorAll('nav.mainnav ul a');
+
+  menuToggle.addEventListener('click', function(){
+    var isOpen = mainNavList.classList.toggle('open');
+    menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  navLinksList.forEach(function(link){
+    link.addEventListener('click', function(){
+      mainNavList.classList.remove('open');
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+
+  function updateThemeIcon(isDark) {
+    var icon = themeBtn.querySelector('i');
+    if (isDark) { icon.className = 'fa-solid fa-sun'; }
+    else { icon.className = 'fa-solid fa-moon'; }
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  var sections = document.querySelectorAll('section[id], header[id]');
+  var navLinks = document.querySelectorAll('.navlink');
+  var navIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var id = entry.target.getAttribute('id');
+      var link = document.querySelector('.navlink[href="#' + id + '"]');
+      if(entry.isIntersecting){
+        navLinks.forEach(function(l){ l.classList.remove('active'); });
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(function(s){ navIo.observe(s); });
+})();
+</script>
+
+</body>
+</html>
